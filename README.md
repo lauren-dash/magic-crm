@@ -25,7 +25,7 @@ without anyone typing it in.
   changed what. Owners are picked from the people in your workspace.
 - **Live together.** Edits from teammates appear within a couple of seconds, and you can see who else is looking
   at a deal.
-- **Make it fit.** Add, rename or hide fields, and change the stages, from the app itself.
+- **Make it yours.** Add, rename or hide fields, and change the stages, from the app itself.
 - **It keeps itself up to date.** Every 30 minutes (or when you press Check now) your agent reads what is new in
   each connected source and sends it to the app. When an email, meeting or message involves a deal's contact, it
   appears in that deal's history with a link to the original and a saved copy of it, and Last contact moves
