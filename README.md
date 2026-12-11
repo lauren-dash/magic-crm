@@ -33,8 +33,6 @@ without anyone typing it in.
 - **Choose your sources.** The Sources panel lists where the CRM looks. Gmail and Google Calendar are there to
   start; one that isn't connected yet shows "Not connected yet" with a Connect button, which has your agent walk
   you through signing in. Add Slack or another place from the same panel.
-- **Bring in what you have.** Ask your agent to import deals once from Gmail, your calendar, a spreadsheet or
-  another CRM.
 
 For example: a prospect at a company on your board emails asking for a revised quote. On the next check, the
 email appears in that deal's history with a one-line summary, Last contact changes to today, and you can open
