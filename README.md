@@ -10,20 +10,6 @@ Or paste this into a workspace's chat:
 
     /install-app https://github.com/lauren-dash/magic-crm
 
-<p align="center">
-  <a href="media/magic-crm-demo.mp4"><img alt="Watch the demo" src="media/1-board-updates-itself.png" width="100%"></a>
-  <br>
-  <a href="media/magic-crm-demo.mp4">Watch the 24-second demo</a>
-</p>
-
-<p align="center">
-  <img alt="The board by stage: each deal's Last contact moves forward on its own" src="media/1-board-updates-itself.png" width="49%">
-  <img alt="A deal's history: an email from Gmail, with links to the original, moved the deal to Negotiation" src="media/2-every-change-has-a-source.png" width="49%">
-</p>
-<p align="center">
-  <img alt="Suggested leads from new prospects, ready to add or dismiss" src="media/3-suggested-leads.png" width="49%">
-  <img alt="All deals on a phone" src="media/4-on-your-phone.png" width="49%">
-</p>
 
 ## Why you would want it
 
