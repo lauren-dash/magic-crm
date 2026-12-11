@@ -13,8 +13,7 @@ Or paste this into a workspace's chat:
 
 ## Why you would want it
 
-A CRM is only as good as the last time someone updated it. Magic CRM reads your inbox, calendar and Slack every
-30 minutes, notes each conversation on the right deal and spots new prospects for you, so the list stays current
+A CRM is only as good as the last time someone updated it. Magic CRM reads your inbox, calendar and Slack, notes each conversation on the right deal and spots new prospects for you, so the list stays current
 without anyone typing it in.
 
 ## How to use it
