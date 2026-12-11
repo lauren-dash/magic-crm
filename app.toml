@@ -1,0 +1,54 @@
+name = "crm"
+display_name = "Magic CRM"
+# What the app is for, in the person's terms: what an agent reads to decide whether this app
+# does what it needs. The app's API document (served at api_schema_path) carries it too.
+description = "A shared sales CRM that keeps itself up to date from your email, calendar and Slack: deals by stage on a board or table, with saved views, editable fields and a history."
+api_schema_path = "/api/schema"
+icon = "icon.svg"
+priority = "user"
+program = "crm"
+# The shell stops the app once no window shows it (a minute after the last one
+# closes) and starts it again on the next request; false keeps it running for
+# the life of the workspace. Set false if the app does work between requests
+# (a background thread, a poller, a subscription to an outside service, a job
+# that outlives the window): a stop loses that work. Periodic work (a refresh
+# every N minutes, a nightly sync) is a routine, not a loop in the service:
+# see the manage-routines skill.
+stop_when_no_windows = true
+
+version = "0.1.0"
+verified_template = "minds-v0.11.3"
+
+# How update-app boots a throwaway preview of this app: on a free port, over a
+# scratch copy of its data (see .agents/skills/update-app/python/update_app_skill/preview_app.py).
+[preview]
+env = {CRM_PORT = "{port:main}", CRM_HOST = "{host}", CRM_DATA_DIR = "{copy:data}"}
+copies = {data = "data/.apps/crm"}
+
+# What the crm-magic-crm-sync skill reads, through the person's connected accounts. Read only.
+[[permissions]]
+scope = "google-gmail-api"
+permission = "google-gmail-read-messages"
+note = "The regular check lists new email since the last check and reads each one, to note it on the matching deal"
+
+[[permissions]]
+scope = "google-calendar-api"
+permission = "google-calendar-read-events"
+note = "The regular check reads meetings on the primary calendar, to note them on the matching deal"
+
+[[permissions]]
+scope = "slack-api"
+permission = "slack-search"
+note = "Only when Slack is added as a source: the regular check searches new messages that mention a deal"
+
+[llm]
+method = "keyless"
+note = "The crm-sync routine (every 30 minutes, and the Check now button) runs the crm-magic-crm-sync skill as an agent chat, which reads the sources and judges what each item is about; each check uses some AI usage"
+
+[[adaptation]]
+summary = "The crm-sync routine is on: it checks the sources every 30 minutes, and each check uses a little AI. Gmail and Google Calendar start as sources that are not connected yet"
+resolution = "Tell the person the check runs every 30 minutes and can be paused in the Routines app. A source not connected yet shows 'Not connected yet' with a Connect button, which asks the agent to connect it; offer to connect Gmail and Google Calendar. Slack or another source can be added from the same panel"
+
+[[adaptation]]
+summary = "The first run seeds ten made-up example deals (with .example email addresses)"
+resolution = "Tell the person the Clear example deals button removes them once they have added their own"

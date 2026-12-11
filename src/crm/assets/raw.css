@@ -1,0 +1,45 @@
+/* The page that shows a saved original email, message or meeting. */
+body.raw {
+  display: block;
+  overflow: auto;
+  padding: 24px 16px 48px;
+}
+.raw main {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.raw h1 {
+  font-size: 20px;
+  font-weight: var(--weight-bold);
+}
+.raw .meta {
+  color: var(--content-secondary);
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.raw iframe {
+  width: 100%;
+  height: 70vh;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: #fff;
+}
+.raw pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin: 0;
+}
+.raw pre.text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+.raw summary {
+  cursor: pointer;
+  color: var(--content-secondary);
+}

@@ -1,0 +1,7 @@
+title = "Magic CRM check"
+what = "Reads your connected email, calendar and Slack, and updates Magic CRM's deals and suggested leads."
+every = "30m"
+skill = "crm-magic-crm-sync"
+app = "crm"
+enabled = true
+timeout = "20m"

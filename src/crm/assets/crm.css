@@ -1,0 +1,1097 @@
+/* CRM's own layout: header and views, board, table, deal panel, people, narrow windows and phones. */
+
+/* ---------- Header and views ---------- */
+main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 8px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.brand .mark {
+  width: 24px;
+  height: 24px;
+}
+.brand h1 {
+  font-size: 20px;
+  font-weight: var(--weight-bold);
+  --leading: var(--leading-tight);
+}
+.top-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.viewbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1 1 280px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 0;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--control-sm);
+  padding: 0 8px;
+  border-radius: var(--radius-lg);
+  color: var(--content-secondary);
+  white-space: nowrap;
+  transition:
+    background var(--t),
+    color var(--t);
+}
+.tab .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+@media (hover: hover) {
+  .tab:hover {
+    background: var(--_state-hover-neutral);
+    color: var(--content);
+  }
+}
+.tab:active {
+  background: var(--_state-pressed-neutral);
+}
+.tab[aria-current="page"] {
+  background: var(--_state-pressed-neutral);
+  color: var(--content);
+  font-weight: var(--weight-medium);
+}
+.tab.add {
+  width: var(--control-sm);
+  padding: 0;
+  justify-content: center;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 4px 0;
+}
+.tools #newdeal {
+  margin-left: 4px;
+}
+.tools [aria-pressed="true"] {
+  background: var(--_state-pressed-neutral);
+}
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 0;
+  flex-wrap: wrap;
+}
+.filters:empty {
+  display: none;
+}
+.filters .chipbtn .x {
+  color: var(--content-faint);
+}
+.searchfield {
+  width: 220px;
+  height: var(--control-sm);
+}
+.view {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+}
+.empty {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--content-secondary);
+}
+
+/* ---------- Board ---------- */
+.board {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px 16px;
+  min-height: 100%;
+  width: max-content;
+}
+.col {
+  width: 272px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: var(--radius-xl);
+  padding: 4px;
+  transition: background var(--t);
+}
+.col.over {
+  background: var(--_state-hover-neutral);
+}
+.col-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--control-sm);
+  padding: 0 8px;
+  font-weight: var(--weight-medium);
+  --leading: var(--leading-tight);
+}
+.col-head .n {
+  color: var(--content-faint);
+  font-weight: var(--weight-regular);
+}
+.col-head .sum {
+  margin-left: auto;
+  color: var(--content-secondary);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-raised);
+  cursor: pointer;
+  transition:
+    border-color var(--t),
+    box-shadow var(--t);
+}
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--border-strong);
+  }
+}
+.card[aria-current="true"] {
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.card.dragging {
+  opacity: 0.4;
+}
+.card-title {
+  font-weight: var(--weight-bold);
+  --leading: var(--leading-tight);
+}
+.card-sub {
+  color: var(--content-secondary);
+  margin-top: -4px;
+}
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card-meta .owner {
+  margin-left: auto;
+}
+.card-foot {
+  font-size: 12px;
+  color: var(--content-faint);
+}
+.col .addcard {
+  justify-content: flex-start;
+  color: var(--content-secondary);
+}
+/* Someone else is on this deal right now: their colour around it and their name on its edge. */
+.card[data-viewer] {
+  border-color: var(--viewer);
+  box-shadow: 0 0 0 1px var(--viewer);
+}
+.card[data-viewer]::after {
+  content: attr(data-viewer);
+  position: absolute;
+  top: -9px;
+  right: 12px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: var(--viewer);
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+}
+.card.arrived {
+  animation: arrive var(--duration-gesture) var(--ease-emphasized);
+}
+@keyframes arrive {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Table ---------- */
+.tablewrap {
+  padding: 0 0 16px;
+  width: max-content;
+  min-width: 100%;
+}
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 100%;
+}
+th,
+td {
+  height: 36px;
+  padding: 0 12px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+th:last-child,
+td:last-child {
+  border-right: 0;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface-page);
+  font-weight: var(--weight-medium);
+  color: var(--content-secondary);
+  padding: 0;
+}
+.th {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 0;
+}
+.th .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--content-faint);
+}
+@media (hover: hover) {
+  .th:hover {
+    background: var(--_state-hover-neutral);
+    color: var(--content);
+  }
+}
+.th:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+/* The deal's name stays in view while the table scrolls sideways. */
+th:first-child,
+td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface-page);
+  padding-left: 16px;
+}
+thead th:first-child {
+  z-index: 3;
+}
+thead th:first-child .th {
+  padding-left: 16px;
+}
+td:first-child {
+  font-weight: var(--weight-medium);
+}
+tbody tr {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  tbody tr:hover td {
+    background: color-mix(in oklab, var(--neutral-12) 3%, var(--surface-page));
+  }
+}
+tbody tr[aria-current="true"] td {
+  background: var(--_state-pressed-neutral);
+}
+th.money .th {
+  justify-content: flex-end;
+}
+td.money {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+td.addcol,
+th.addcol {
+  width: 40px;
+}
+tfoot td {
+  border-bottom: 0;
+  color: var(--content-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.newrow td {
+  color: var(--content-secondary);
+}
+
+/* ---------- Deal panel ---------- */
+.panel {
+  display: none;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background: var(--surface-raised);
+  border-left: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+body.panel-open .panel {
+  display: flex;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px 0 16px;
+  min-height: 44px;
+}
+.panel-head .here {
+  margin-right: auto;
+}
+.panel-body {
+  flex: 1;
+  overflow: auto;
+  padding: 4px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.deal-title {
+  font-size: 20px;
+  font-weight: var(--weight-bold);
+  --leading: var(--leading-tight);
+  outline: none;
+  border-radius: var(--radius-md);
+  padding: 2px 4px;
+  margin: 0 -4px;
+}
+.deal-title:focus-visible {
+  box-shadow: 0 0 0 1px var(--border-strong);
+  outline: none;
+}
+.deal-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: -4px;
+}
+.props {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+}
+.props .k {
+  min-width: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--content-secondary);
+  height: var(--control-md);
+}
+.props .k .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--content-faint);
+}
+.props .v .field {
+  border-color: transparent;
+  background: transparent;
+  padding: 0 8px;
+}
+/* A value reads as plain text until you point at it or open it, on every screen. */
+.props .v .select-btn:not([aria-expanded="true"]),
+.props .v .chipbtn {
+  border-color: transparent;
+  background: transparent;
+}
+@media (hover: hover) {
+  .props .v .field:hover:not(:focus-visible),
+  .props .v .select-btn:hover:not([aria-expanded="true"]) {
+    border-color: var(--border-default);
+  }
+  .props .v .chipbtn:hover {
+    background: var(--_state-hover-neutral);
+  }
+}
+.props .v .select-btn {
+  padding: 0 8px;
+}
+.props .v .chipbtn {
+  height: var(--control-md);
+  padding: 0 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: var(--weight-regular);
+}
+.props .readonly {
+  padding: 0 9px;
+  color: var(--content-secondary);
+}
+.addfield {
+  justify-self: start;
+  color: var(--content-secondary);
+}
+.sec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+.sec h2 {
+  font-size: 14px;
+  font-weight: var(--weight-medium);
+  --leading: var(--leading-tight);
+  color: var(--content-secondary);
+}
+.sec textarea {
+  width: 100%;
+  min-height: 72px;
+}
+.activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.activity li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+}
+.activity .when {
+  color: var(--content-faint);
+  font-size: 12px;
+}
+.activity .change {
+  color: var(--content-secondary);
+}
+.activity .change b {
+  color: var(--content);
+  font-weight: var(--weight-medium);
+}
+.activity .said {
+  margin-top: 2px;
+}
+.comment {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ---------- People ---------- */
+.here {
+  display: flex;
+  align-items: center;
+}
+.av {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: var(--who);
+  color: #fff;
+  font-size: 12px;
+  font-weight: var(--weight-medium);
+  --leading: var(--leading-tight);
+}
+.av.sm {
+  width: 20px;
+  height: 20px;
+  font-size: 10px;
+}
+.here .av {
+  box-shadow: 0 0 0 2px var(--surface-page);
+}
+.panel .here .av {
+  box-shadow: 0 0 0 2px var(--surface-raised);
+}
+.here .av + .av {
+  margin-left: -4px;
+}
+.person {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Narrow windows and phones ---------- */
+/* Below this width the deal covers the list instead of sitting beside it. */
+@media (max-width: 999px) {
+  body.panel-open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-floating);
+    border-left: 0;
+    animation: slidein var(--duration-slow) var(--ease-emphasized);
+  }
+  .panel-body {
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+@keyframes slidein {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@media (max-width: 600px) {
+  .top,
+  .viewbar,
+  .filters {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .board {
+    padding: 12px;
+    gap: 8px;
+  }
+  .col {
+    width: min(272px, calc(100vw - 48px));
+  }
+  .view:has(.board) {
+    scroll-snap-type: x mandatory;
+  }
+  .col {
+    scroll-snap-align: start;
+    scroll-margin-left: 12px;
+  }
+  .top-actions,
+  .tools {
+    width: 100%;
+    margin-left: 0;
+  }
+  .top-actions button {
+    flex: 1;
+  }
+  .tools #newdeal {
+    margin-left: auto;
+  }
+  .panel-body {
+    padding: 4px 16px 16px;
+  }
+}
+/* Touch: every target at least 44 (the spec's touch size); text and icons stay at their sizes. */
+@media (pointer: coarse) {
+  .tab,
+  .tools button,
+  .top-actions button {
+    min-height: var(--touch);
+  }
+  .tab.add {
+    width: var(--touch);
+  }
+}
+.deal-title:empty::before {
+  content: attr(data-placeholder);
+  color: var(--content-faint);
+}
+
+/* ---------- Added with the working app ---------- */
+#morebtn {
+  display: none;
+}
+.col-head {
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+@media (hover: hover) {
+  button.col-head:hover {
+    background: var(--_state-hover-neutral);
+  }
+}
+.menu-sep {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--border-subtle);
+}
+.menu .eye {
+  margin-left: auto;
+  display: inline-flex;
+}
+.filters .samples {
+  color: var(--content-secondary);
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+/* A property's name opens its menu: rename, edit options, delete. */
+.props button.k {
+  border-radius: var(--radius-lg);
+  padding: 0 6px;
+  margin-left: -6px;
+}
+@media (hover: hover) {
+  .props button.k:hover {
+    background: var(--_state-hover-neutral);
+    color: var(--content);
+  }
+}
+.props .k span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Someone else is editing this property: their colour beside it, and their name. */
+.props .v {
+  position: relative;
+  min-width: 0;
+}
+.props .v[data-editor] {
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 2px var(--viewer);
+}
+.props .v[data-editor]::after {
+  content: attr(data-editor);
+  position: absolute;
+  top: -9px;
+  right: 8px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: var(--viewer);
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+}
+.deal-actions .source {
+  align-self: center;
+}
+.panel-head .back {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  height: var(--control-md);
+  padding: 0 8px 0 2px;
+  border-radius: var(--radius-lg);
+  color: var(--content-secondary);
+}
+/* A table row or list row someone else has open. */
+tbody tr[data-viewer] td:first-child {
+  box-shadow: inset 3px 0 0 var(--viewer);
+}
+tr.arrived td {
+  animation: flash var(--duration-gesture) var(--ease-out);
+}
+@keyframes flash {
+  from {
+    background: var(--_state-pressed-neutral);
+  }
+}
+
+/* The editor for a select field's choices, like the stages. */
+.options-editor {
+  min-width: 280px;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+}
+.option-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.option-row .field {
+  flex: 1;
+  min-width: 0;
+}
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex: none;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--neutral-12) 12%, transparent);
+}
+.options-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 4px 4px;
+}
+
+/* Phones: tables become a list of rows, and the board gets a strip of its stages to jump between. */
+.list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 24px;
+}
+.list-sum {
+  padding: 12px 12px 4px;
+  color: var(--content-faint);
+  font-size: 12px;
+}
+.row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  min-height: var(--touch);
+}
+.row:active {
+  background: var(--_state-pressed-neutral);
+}
+.row.arrived {
+  animation: flash var(--duration-gesture) var(--ease-out);
+}
+.row[data-viewer] {
+  box-shadow: inset 3px 0 0 var(--viewer);
+}
+.row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.row-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--weight-bold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-top .num {
+  color: var(--content-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.row-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--content-secondary);
+  font-size: 13px;
+}
+.row-owner {
+  margin-left: auto;
+}
+.boardwrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  /* As wide as the board, so the strip can stay put above it while the columns slide under. */
+  width: max-content;
+  min-width: 100%;
+}
+.stagebar {
+  position: sticky;
+  left: 0;
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  width: 100vw;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-page);
+  padding-bottom: 4px;
+}
+.stagepill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--touch);
+  padding: 0 12px;
+  border-radius: var(--radius-full, 999px);
+  border: 1px solid var(--border-default);
+  white-space: nowrap;
+  font-size: 13px;
+}
+.stagepill[aria-current] {
+  background: var(--_state-pressed-neutral);
+  border-color: transparent;
+  font-weight: var(--weight-medium);
+}
+.stagepill .n {
+  color: var(--content-faint);
+}
+.stagepill:active {
+  background: var(--_state-pressed-neutral);
+}
+
+@media (max-width: 999px) {
+  .panel-head .back {
+    display: inline-flex;
+  }
+  .panel-head .close {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  /* One compact header: the name, who is here, and one button for Import and Make it yours. */
+  .top {
+    flex-wrap: nowrap;
+    padding-top: 8px;
+    padding-bottom: 4px;
+  }
+  .top-actions {
+    display: none;
+  }
+  #morebtn {
+    display: inline-grid;
+    margin-left: 4px;
+  }
+  .here {
+    margin-left: auto;
+  }
+  .viewbar {
+    gap: 0;
+  }
+  .tabs {
+    flex-basis: 100%;
+  }
+  .tools {
+    width: 100%;
+    margin-left: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .tools .lbl {
+    display: none;
+  }
+  .tools #filterbtn,
+  .tools #sortbtn,
+  .tools #fieldsbtn {
+    width: var(--touch);
+    padding: 0;
+    justify-content: center;
+  }
+  .props {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  .comment .field {
+    flex: 1;
+    min-width: 0;
+  }
+  .panel-head {
+    padding: 4px 4px 0 4px;
+  }
+  .view:has(.boardwrap) {
+    scroll-snap-type: x mandatory;
+  }
+  .boardwrap .col-head,
+  .filters .samples {
+    display: none;
+  }
+  .boardwrap .board {
+    padding-top: 8px;
+  }
+  .panel-head .here {
+    margin-left: auto;
+    margin-right: 0;
+  }
+}
+@media (pointer: coarse) {
+  .props .k,
+  .props .v .field,
+  .props .v .select-btn,
+  .props .v .chipbtn,
+  .panel-head .back,
+  .col-head,
+  #morebtn {
+    min-height: var(--touch);
+  }
+  #morebtn {
+    width: var(--touch);
+  }
+  .deal-actions > * {
+    min-height: var(--touch);
+  }
+}
+.boardwrap .board {
+  min-height: 0;
+  flex: 1;
+}
+@media (max-width: 600px) {
+  .filters:not(:has(:not(.samples))) {
+    display: none;
+  }
+}
+
+/* ---------- Magic CRM: sources, suggestions, and what they bring in ---------- */
+.av.magic {
+  background: var(--neutral-subtle-surface);
+  color: var(--content-secondary);
+}
+.av.magic .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+.activity .excerpt {
+  color: var(--content-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.activity .when a,
+.suggestion .when a {
+  margin-left: 8px;
+  color: var(--content-secondary);
+}
+.filters .suggested {
+  font-weight: var(--weight-medium);
+}
+.sources,
+.suggestions {
+  width: min(380px, calc(100vw - 16px));
+}
+.source-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  min-height: var(--touch);
+}
+.source-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--neutral-subtle-surface);
+  flex: none;
+}
+.source-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.source-name {
+  font-weight: var(--weight-medium);
+}
+.source-note {
+  color: var(--content-faint);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.source-note.warn {
+  color: var(--warning-subtle-content);
+}
+.switch {
+  position: relative;
+  width: 36px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--neutral-5);
+  flex: none;
+  transition: background var(--t);
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-raised);
+  transition: transform var(--t);
+}
+.switch[aria-checked="true"] {
+  background: var(--neutral-12);
+}
+.switch[aria-checked="true"]::after {
+  transform: translateX(14px);
+}
+.sources-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+}
+.suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.suggestion:last-child {
+  border-bottom: 0;
+}
+.sug-name {
+  font-weight: var(--weight-medium);
+}
+.sug-reason {
+  color: var(--content-secondary);
+}
+.suggestion .when {
+  color: var(--content-faint);
+  font-size: 12px;
+}
+.sug-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+@media (pointer: coarse) {
+  .switch {
+    width: 44px;
+    height: 26px;
+    border-radius: 13px;
+  }
+  .switch::after {
+    width: 20px;
+    height: 20px;
+  }
+  .switch[aria-checked="true"]::after {
+    transform: translateX(18px);
+  }
+}

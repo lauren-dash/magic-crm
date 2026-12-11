@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Magic CRM</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, interactive-widget=resizes-content"
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/assets/tokens.css" />
+    <!-- The base first (it resets bare buttons), then the shared controls, then the CRM's own layout. -->
+    <link rel="stylesheet" href="/assets/app.css" />
+    <link rel="stylesheet" href="/assets/kit.css" />
+    <link rel="stylesheet" href="/assets/crm.css" />
+  </head>
+  <body>
+    <main id="main">
+      <header class="top">
+        <div class="brand"><img class="mark" src="/assets/icon.svg" alt="" /><h1>Magic CRM</h1></div>
+        <div class="here" id="here" aria-label="Here now"></div>
+        <div class="top-actions">
+          <button id="sourcesbtn" type="button" data-icon="inbox">Sources</button>
+          <button id="makeityours" type="button" data-icon="wand">Make it yours</button>
+        </div>
+        <button class="bare iconbtn" id="morebtn" type="button" aria-label="More" title="More" data-icon="more"></button>
+      </header>
+      <div class="viewbar">
+        <nav class="tabs" id="tabs" aria-label="Views"></nav>
+        <div class="tools">
+          <button id="filterbtn" type="button" data-variant="ghost" data-size="small" data-icon="filter" aria-label="Filter"><span class="lbl">Filter</span></button>
+          <button id="sortbtn" type="button" data-variant="ghost" data-size="small" data-icon="sort" aria-label="Sort"><span class="lbl">Sort</span></button>
+          <button id="fieldsbtn" type="button" data-variant="ghost" data-size="small" data-icon="fields" aria-label="Fields"><span class="lbl">Fields</span></button>
+          <button id="newdeal" type="button" data-variant="primary" data-size="small" data-icon="plus">New deal</button>
+        </div>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="view" id="view"></div>
+    </main>
+
+    <section class="panel" id="panel" aria-label="Deal"></section>
+
+    <div class="toast" id="toast" role="status">
+      <span id="toasttext"></span><button class="bare" id="toastundo" type="button">Undo</button>
+    </div>
+    <div class="note" id="note" role="alert"></div>
+
+    <!--SHELL-->
+    <script type="module" src="/assets/app.js"></script>
+  </body>
+</html>

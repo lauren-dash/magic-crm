@@ -1,0 +1,698 @@
+/* Shared pieces, taken from the To-do app so the two look like one family: controls, menus, dropdowns,
+   the calendar, dialogs, tooltips, the toast and the phone sheet. CRM's own layout follows in app.css. */
+/* ---------- Controls ---------- */
+/* Button: 34 tall, sides 14, radius lg. Hover and pressed move along the colour's own line; a press nudges 1px. */
+button:not(.bare),
+a.btn {
+  height: var(--control-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  color: var(--content);
+  font-family: var(--font-control);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  --leading: var(--leading-tight);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--t),
+    border-color var(--t),
+    color var(--t);
+}
+@media (hover: hover) {
+  button:not(.bare):hover,
+  a.btn:hover {
+    background: var(--_state-hover-neutral);
+  }
+}
+button:not(.bare):active,
+a.btn:active {
+  background: var(--_state-pressed-neutral);
+  translate: 0 1px;
+}
+button:not(.bare):focus-visible,
+a.btn:focus-visible {
+  outline-offset: -1px;
+}
+button:not(.bare):disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  translate: none;
+}
+button:not(.bare) .icon,
+a.btn .icon {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+[data-variant="primary"]:is(button, a.btn) {
+  background: var(--primary-surface);
+  border-color: transparent;
+  color: var(--primary-content);
+}
+@media (hover: hover) {
+  [data-variant="primary"]:is(button, a.btn):hover {
+    background: var(--_state-hover-primary);
+  }
+}
+[data-variant="primary"]:is(button, a.btn):active {
+  background: var(--_state-pressed-primary);
+}
+[data-variant="danger"]:is(button, a.btn) {
+  background: var(--danger-surface);
+  border-color: transparent;
+  color: var(--danger-content);
+}
+@media (hover: hover) {
+  [data-variant="danger"]:is(button, a.btn):hover {
+    background: var(--_state-hover-danger);
+  }
+}
+[data-variant="danger"]:is(button, a.btn):active {
+  background: var(--_state-pressed-danger);
+}
+[data-variant="ghost"]:is(button, a.btn) {
+  border-color: transparent;
+  background: transparent;
+}
+@media (hover: hover) {
+  [data-variant="ghost"]:is(button, a.btn):hover {
+    background: var(--_state-hover-neutral);
+  }
+}
+[data-variant]:is(button, a.btn):focus-visible {
+  outline-offset: 2px;
+}
+[data-size="small"]:is(button, a.btn) {
+  height: var(--control-sm);
+  padding: 0 12px;
+}
+/* Field: 34 tall, sides 12, radius lg; the edge darkens under the pointer, and focus turns it into the ring. */
+textarea,
+.field {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  --leading: var(--leading-reading);
+  color: var(--content);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 6px 12px;
+  transition: border-color var(--t);
+}
+.field {
+  height: var(--control-md);
+  padding: 0 12px;
+  width: 100%;
+}
+@media (hover: hover) {
+  textarea:hover:not(:focus-visible),
+  .field:hover:not(:focus-visible) {
+    border-color: var(--border-strong);
+  }
+}
+textarea:focus-visible,
+.field:focus-visible {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+textarea::placeholder,
+.field::placeholder {
+  color: var(--content-faint);
+}
+textarea {
+  resize: none;
+  field-sizing: content;
+}
+/* Ghost icon button: 28, radius lg, 16px glyph. */
+.iconbtn {
+  display: grid;
+  place-items: center;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  border-radius: var(--radius-lg);
+  color: var(--content);
+  transition:
+    background var(--t),
+    color var(--t);
+}
+@media (hover: hover) {
+  .iconbtn:hover {
+    background: var(--_state-hover-neutral);
+  }
+}
+.iconbtn:active {
+  background: var(--_state-pressed-neutral);
+}
+.iconbtn.danger {
+  color: var(--danger-surface);
+}
+@media (hover: hover) {
+  .iconbtn.danger:hover {
+    background: var(--danger-subtle-surface);
+    color: var(--danger-subtle-content);
+  }
+}
+/* The task checkbox: a circle, so it reads as a to-do and not a form box. Ticked, it takes the primary. */
+.check {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+  display: grid;
+  place-items: center;
+  color: transparent;
+  transition:
+    background var(--t),
+    border-color var(--t),
+    color var(--t);
+}
+.check .icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  stroke-width: 3;
+}
+@media (hover: hover) {
+  .check:hover {
+    border-color: var(--neutral-8);
+    color: var(--content-faint);
+  }
+}
+.row.done .check,
+.check.popping,
+.check.on {
+  background: var(--primary-surface);
+  border-color: var(--primary-surface);
+  color: var(--primary-content);
+}
+.check.popping {
+  animation: pop var(--duration-slow) var(--ease-emphasized);
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+/* Badge: 18 tall, radius sm, on its colour's subtle pair. Used for agent status and the quick-add pills. */
+.status,
+.pill,
+.attn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: var(--weight-regular);
+  --leading: var(--leading-tight);
+  white-space: nowrap;
+  background: var(--neutral-subtle-surface);
+  color: var(--neutral-subtle-content);
+}
+.status .icon,
+.pill .icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.status.working .spin {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+.status.needs_you,
+.attn {
+  background: var(--warning-subtle-surface);
+  color: var(--warning-subtle-content);
+}
+.status.done {
+  background: var(--success-subtle-surface);
+  color: var(--success-subtle-content);
+}
+.status.failed {
+  background: var(--danger-subtle-surface);
+  color: var(--danger-subtle-content);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 0 4px;
+  flex: none;
+}
+
+/* ---------- Floating surfaces: menu, dropdown, calendar, dialog, tooltip ---------- */
+.pop {
+  position: fixed;
+  z-index: var(--layer-popover);
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-overlay);
+  animation: popin var(--duration-slow) var(--ease-out);
+}
+@keyframes popin {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.menu {
+  padding: 4px 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 320px;
+  overflow: auto;
+  min-width: 200px;
+}
+/* The spec's section label row: the size of an option, told apart by weight and colour. */
+.menu-label {
+  height: var(--row);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-weight: var(--weight-medium);
+  --leading: var(--leading-tight);
+  color: var(--content-secondary);
+  cursor: default;
+  user-select: none;
+}
+/* The label that titles a whole menu: ruled off from the options by a line that stops at the text's edges. */
+.menu-heading {
+  margin: 0 12px 4px;
+  padding: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--row);
+  margin: 0 4px;
+  padding: 0 8px;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  color: var(--content);
+  white-space: nowrap;
+}
+.menu-item:focus-visible {
+  background: var(--_state-hover-neutral);
+}
+@media (hover: hover) {
+  .menu-item:hover {
+    background: var(--_state-hover-neutral);
+  }
+}
+.menu-item:active {
+  background: var(--_state-pressed-neutral);
+}
+.menu-item > .icon:last-child {
+  margin-left: auto;
+  padding-left: 8px;
+  box-sizing: content-box;
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+.select-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: var(--control-md);
+  padding: 0 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  font-size: 14px;
+  color: var(--content);
+  transition: border-color var(--t);
+}
+@media (hover: hover) {
+  .select-btn:hover {
+    border-color: var(--border-strong);
+  }
+}
+.select-btn:focus-visible {
+  outline-offset: -1px;
+  border-radius: var(--radius-lg);
+}
+.select-btn[aria-expanded="true"] {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+.select-btn .select-val {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-btn > .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--content-secondary);
+  transition: transform var(--t);
+}
+.select-btn[aria-expanded="true"] > .icon {
+  transform: rotate(180deg);
+}
+.cal {
+  padding: 12px;
+  width: 272px;
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.cal-title {
+  font-weight: var(--weight-bold);
+  --leading: var(--leading-tight);
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.cal-wd {
+  text-align: center;
+  font-size: 12px;
+  line-height: 24px;
+  color: var(--content-faint);
+}
+.cal-day {
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-md);
+  font-variant-numeric: tabular-nums;
+  color: var(--content);
+  transition: background var(--t);
+}
+@media (hover: hover) {
+  .cal-day:hover {
+    background: var(--_state-hover-neutral);
+  }
+}
+.cal-day:active {
+  background: var(--_state-pressed-neutral);
+}
+.cal-day.past:not(.out) {
+  color: var(--content-faint);
+}
+.cal-day.out {
+  color: var(--content-faint);
+  opacity: var(--opacity-disabled);
+}
+.cal-day.today {
+  font-weight: var(--weight-bold);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.cal-day[aria-pressed="true"],
+.cal-day[aria-pressed="true"]:hover {
+  background: var(--primary-surface);
+  color: var(--primary-content);
+  box-shadow: none;
+}
+.scrim,
+.dialog-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-overlay);
+  background: var(--scrim);
+}
+.scrim {
+  display: none;
+}
+.scrim.on {
+  display: block;
+}
+.dialog-scrim {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.dialog {
+  width: min(420px, 100%);
+  background: var(--surface-overlay);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-overlay);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: popin var(--duration-slow) var(--ease-out);
+}
+.dialog h2,
+.keys h2 {
+  font-size: 20px;
+  font-weight: var(--weight-bold);
+  --leading: var(--leading-tight);
+}
+.dialog p {
+  color: var(--content-secondary);
+}
+.dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  display: grid;
+  place-items: center;
+  color: transparent;
+}
+.swatch[aria-checked="true"] {
+  color: #fff;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: 2px;
+}
+.swatch .icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  stroke-width: 3;
+}
+.tip {
+  position: fixed;
+  z-index: var(--layer-tooltip);
+  pointer-events: none;
+  max-width: 280px;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--inverse-surface);
+  color: var(--inverse-content);
+  font-size: 12px;
+  box-shadow: var(--shadow-overlay);
+  opacity: 0;
+  transition: opacity var(--t);
+}
+.tip.on {
+  opacity: 1;
+}
+
+.chipbtn {
+  height: var(--control-sm);
+  padding: 0 12px;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-control);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  --leading: var(--leading-tight);
+  color: var(--content);
+  border: 1px solid var(--border-default);
+  background: var(--surface-raised);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background var(--t);
+}
+@media (hover: hover) {
+  .chipbtn:hover {
+    background: var(--_state-hover-neutral);
+  }
+}
+.chipbtn:active {
+  background: var(--_state-pressed-neutral);
+  translate: 0 1px;
+}
+.chipbtn:focus-visible {
+  outline-offset: -1px;
+}
+.chipbtn .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+.chipbtn[aria-pressed="true"] {
+  background: var(--_state-pressed-neutral);
+  border-color: transparent;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  min-height: 40px;
+  border-radius: var(--radius-lg);
+  background: var(--inverse-surface);
+  color: var(--inverse-content);
+  box-shadow: var(--shadow-overlay);
+  z-index: var(--layer-overlay);
+  transition:
+    opacity var(--duration-slow),
+    transform var(--duration-slow) var(--ease-out),
+    visibility 0s var(--duration-slow);
+  max-width: calc(100vw - 32px);
+}
+.toast.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition-delay: 0s;
+}
+.toast span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 10px;
+}
+.toast button {
+  color: var(--inverse-content);
+  height: var(--control-sm);
+  padding: 0 12px;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-control);
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  --leading: var(--leading-tight);
+  display: inline-flex;
+  align-items: center;
+  transition: background var(--t);
+}
+@media (hover: hover) {
+  .toast button:hover {
+    background: var(--_state-hover-inverse);
+  }
+}
+.toast button:active {
+  background: var(--_state-pressed-inverse);
+}
+/* Errors: a danger banner (subtle pair, no border). */
+.note {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--danger-subtle-surface);
+  color: var(--danger-subtle-content);
+  padding: 8px 12px;
+  border-radius: var(--radius-lg);
+  z-index: var(--layer-tooltip);
+  display: none;
+  max-width: calc(100vw - 32px);
+}
+.note.on {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  /* Menus and the calendar: a sheet from the bottom edge (the spec's phone sheet: radius xl), over a dimmed page. */
+  .pop-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-popover);
+    background: var(--scrim);
+    animation: fadein var(--duration-slow) var(--ease-out);
+  }
+  .pop.sheet {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: 520px;
+    max-height: 85%;
+    margin: 0 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-width: 1px 0 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    animation: sheetup var(--duration-gesture) var(--ease-emphasized);
+  }
+  /* Its heading is the menu's own heading (the spec's label, ruled off by a line that stops at the text's
+     edges), with the way out beside it. The menu's rows keep the spec's insets. */
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-weight: var(--weight-medium);
+    --leading: var(--leading-tight);
+    color: var(--content-secondary);
+  }
+  .sheet-head .iconbtn {
+    margin-right: -8px;
+  }
+  .pop.sheet .menu {
+    max-height: none;
+    overflow: visible;
+  }
+  .pop.sheet .menu > .menu-heading {
+    display: none;
+  }
+  .pop.sheet .menu-item {
+    height: auto;
+    min-height: var(--row);
+    white-space: normal;
+  }
+  .pop.sheet .cal {
+    width: 100%;
+    padding: 4px 12px 8px;
+  }
+}
+@keyframes fadein { from { opacity: 0; } }
+@keyframes sheetup { from { transform: translateY(100%); } }
