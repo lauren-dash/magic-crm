@@ -40,8 +40,7 @@ For example: a prospect at a company on your board emails asking for a revised q
 email appears in that deal's history with a one-line summary, Last contact changes to today, and you can open
 the original from there.
 
-The first time it runs, Magic CRM fills in ten made-up example deals so you can try it out. Clear example deals
-removes them.
+The first time it runs, Magic CRM fills in ten made-up example deals so you can try it out. 
 
 ## What it needs
 
